@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083954-78D8-BaseWeightsForParallelExtensionsOfUniformMatroids",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e9466ec881024c446050bc124fc3e1ec641fb42e5f81f578fbe37c305bc66a41",
+      "source": {
+        "revision": "cd2d4410841751289fe83439aca144afefe8d1ac",
+        "path": "README.md",
+        "sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c",
+        "authors": [
+          "Matt DeVos",
+          "Luis Goddyn",
+          "Bojan Mohar"
+        ],
+        "locator": "Open Problem Garden, node 369, Discussion, parallel extensions of uniform matroids",
+        "prior_credit": "Matt DeVos, Luis Goddyn and Bojan Mohar prove the restricted sumset bound in Theorem 1.3 and identify this matroid interpretation after Conjecture 1.13."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a parallel extension $M$ of a uniform matroid, let $S$ be its set of base sums under weights in an abelian group $G$, and let $H$ be the translation stabilizer of $S$. Then $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$.",
+          "title": "Base weight sums for parallel extensions of uniform matroids",
+          "value": "The conjectured bound holds for all parallel extensions of uniform matroids."
+        },
+        "zh": {
+          "statement": "设 $M$ 由均匀拟阵添加平行元素得到，权值属于阿贝尔群 $G$，基权和集为 $S$，其平移稳定子为 $H$。则 $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$。",
+          "title": "均匀拟阵平行扩张的基权和下界",
+          "value": "均匀拟阵的任意平行扩张都满足猜想中的下界。"
+        }
+      }
+    }
+  }
 }
