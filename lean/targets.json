@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e9466ec881024c446050bc124fc3e1ec641fb42e5f81f578fbe37c305bc66a41",
-      "source": {
-        "revision": "cd2d4410841751289fe83439aca144afefe8d1ac",
-        "path": "README.md",
-        "sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c",
-        "authors": [
-          "Matt DeVos",
-          "Luis Goddyn",
-          "Bojan Mohar"
-        ],
-        "locator": "Open Problem Garden, node 369, Discussion, parallel extensions of uniform matroids",
-        "prior_credit": "Matt DeVos, Luis Goddyn and Bojan Mohar prove the restricted sumset bound in Theorem 1.3 and identify this matroid interpretation after Conjecture 1.13."
-      },
       "reading": {
         "en": {
           "statement": "For a parallel extension $M$ of a uniform matroid, let $S$ be its set of base sums under weights in an abelian group $G$, and let $H$ be the translation stabilizer of $S$. Then $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$.",
@@ -37,7 +23,45 @@
           "title": "均匀拟阵平行扩张的基权和下界",
           "value": "均匀拟阵的任意平行扩张都满足猜想中的下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Rank zero gives only the empty base. The stabilizer of its singleton sum is trivial and both sides are one.",
+        "correspondence": {
+          "conclusion": "The full stabilizer lower bound holds on this subclass.",
+          "correspondence": "For positive rank take the set of weights in each class. Each sum from the required number of distinct classes lifts to a base by choosing an element with the selected weight in each class. Every base arises this way. Each coset has preimage rank equal to the smaller of the uniform rank and the number of classes meeting that coset. This gives Theorem 1.3 term by term.",
+          "definitions": "Independence is injectivity of the class label on the selected set together with the uniform size cap.",
+          "hypotheses": "The rank parameter is between zero and the number of classes inclusive.",
+          "reviewer": "site-review-YRE-br9sDhxt2gf99eTFWLxs7NIe3ebU9zSBnczgijY",
+          "scope": "Each element may have its own weight even when several elements are parallel.",
+          "source_statement": "For a parallel extension $M$ of a uniform matroid, let $S$ be its set of base sums under weights in an abelian group $G$, and let $H$ be the translation stabilizer of $S$. Then $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$."
+        },
+        "dependencies": "The same rank, quotient and cardinal operations as in the main conjecture.",
+        "domains": "Finite matroids with a surjection onto a finite set of classes. Arbitrary abelian value group.",
+        "evidence": {
+          "audit_sha256": "87d12c0c3b71a910cb9fdb4c6ab28a2015002be9e2e9aa96d2fc7c85456182a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb5a58b6090d38f2ed093186533554973dff85b2fe37c3259e66f8fab6cddd09"
+        },
+        "nonvacuity": "Taking singleton classes includes ordinary uniform matroids.",
+        "preparer": "site-publication-cd2d4410841751289fe83439aca144afefe8d1ac",
+        "reviewer": "site-review-YRE-br9sDhxt2gf99eTFWLxs7NIe3ebU9zSBnczgijY",
+        "source_sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c",
+        "target_digest": "e9466ec881024c446050bc124fc3e1ec641fb42e5f81f578fbe37c305bc66a41"
+      },
+      "source": {
+        "authors": [
+          "Matt DeVos",
+          "Luis Goddyn",
+          "Bojan Mohar"
+        ],
+        "locator": "Open Problem Garden, node 369, Discussion, parallel extensions of uniform matroids",
+        "path": "README.md",
+        "prior_credit": "Matt DeVos, Luis Goddyn and Bojan Mohar prove the restricted sumset bound in Theorem 1.3 and identify this matroid interpretation after Conjecture 1.13.",
+        "revision": "cd2d4410841751289fe83439aca144afefe8d1ac",
+        "sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c"
+      },
+      "state": "ready",
+      "target_digest": "e9466ec881024c446050bc124fc3e1ec641fb42e5f81f578fbe37c305bc66a41"
     }
   }
 }
