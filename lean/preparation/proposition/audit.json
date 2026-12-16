@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank zero is allowed and gives only the empty base.",
+      "clause": "rank",
+      "conclusion": "Independent sets have at most this many elements.",
+      "definitions": "It bounds the size of every independent set.",
+      "dependencies": "Uses the number of elements of a finite set.",
+      "hypotheses": "It is at most the number of classes.",
+      "nonvacuity": "Every choice of classes and rank gives a matroid.",
+      "quantifiers": "The uniform rank ranges over all admissible numbers.",
+      "scope_and_credit": "The uniform matroid has one element for each class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Classes with one element give the uniform matroid itself.",
+      "clause": "classes",
+      "conclusion": "An independent set has at most one element in each class.",
+      "definitions": "Two elements are parallel if they have the same class.",
+      "dependencies": "Uses injectivity of the class map on a set.",
+      "hypotheses": "The class map is surjective, so no class is empty.",
+      "nonvacuity": "Two classes of any sizes give the sumset of two sets.",
+      "quantifiers": "The class map is chosen for the given matroid.",
+      "scope_and_credit": "Adding parallel elements means enlarging these classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No loops occur, since single elements are independent for rank one.",
+      "clause": "special",
+      "conclusion": "The matroid is a parallel extension of a uniform matroid.",
+      "definitions": "It is a characterization of all independent sets.",
+      "dependencies": "Independent sets determine a matroid completely.",
+      "hypotheses": "The ground set is the whole finite index type.",
+      "nonvacuity": "Examples exist for every number of classes.",
+      "quantifiers": "The hypothesis is asked for the given matroid only.",
+      "scope_and_credit": "This is the special case that the page names.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For rank zero both sides are equal to one.",
+      "clause": "bound",
+      "conclusion": "The number of sums has the conjectured lower bound.",
+      "definitions": "The terms are the same as in the target of the conjecture.",
+      "dependencies": "Follows from Theorem 1.3 with the weight sets of the classes.",
+      "hypotheses": "Weights may differ within one class.",
+      "nonvacuity": "For two classes it is the theorem of Kneser.",
+      "quantifiers": "Universal over all groups, weights and the full stabilizer.",
+      "scope_and_credit": "The proof is credited to DeVos, Goddyn and Mohar.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb5a58b6090d38f2ed093186533554973dff85b2fe37c3259e66f8fab6cddd09",
+  "repository": "lean4human/L4H-20261216-083954-78D8-BaseWeightsForParallelExtensionsOfUniformMatroids",
+  "reviewer_operation": "site-review-YRE-br9sDhxt2gf99eTFWLxs7NIe3ebU9zSBnczgijY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page says that the conjecture is proved for matroids that arise from a uniform matroid by adding parallel elements. The target keeps the bound of the conjecture and adds the hypothesis that independent sets are the small sets with at most one element from each class of a partition. These are exactly the matroids of the page, and no other condition is added.",
+  "source_digest": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c",
+  "target_id": "proposition"
+}

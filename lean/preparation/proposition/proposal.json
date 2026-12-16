@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "uniform matroid",
+      "id": "rank",
+      "lean_fragment": "X.ncard ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "parallel elements",
+      "id": "classes",
+      "lean_fragment": "Set.InjOn c X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "special case",
+      "id": "special",
+      "lean_fragment": "parallel369 M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this conjecture",
+      "id": "bound",
+      "lean_fragment": "Nat.card H * (rankSum369 M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cd2d4410841751289fe83439aca144afefe8d1ac",
+  "reading": {
+    "en": {
+      "contribution": "The conjectured bound holds for all parallel extensions of uniform matroids.",
+      "credit": "Matt DeVos, Luis Goddyn and Bojan Mohar prove the restricted sumset bound in Theorem 1.3 and identify this matroid interpretation after Conjecture 1.13.",
+      "motivation": "Each parallel class offers a set of possible weights. A base chooses a single weight from each of a prescribed number of distinct classes.",
+      "statement": "For a parallel extension $M$ of a uniform matroid, let $S$ be its set of base sums under weights in an abelian group $G$, and let $H$ be the translation stabilizer of $S$. Then $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$.",
+      "title": "Base weight sums for parallel extensions of uniform matroids"
+    },
+    "zh": {
+      "contribution": "均匀拟阵的任意平行扩张都满足猜想中的下界。",
+      "credit": "Matt DeVos、Luis Goddyn 和 Bojan Mohar 在定理 1.3 中证明受限和集下界，并在猜想 1.13 后说明拟阵解释。",
+      "motivation": "每个平行类提供一组可用权值。一个基从指定数目的不同类中各取一个权值。",
+      "statement": "设 $M$ 由均匀拟阵添加平行元素得到，权值属于阿贝尔群 $G$，基权和集为 $S$，其平移稳定子为 $H$。则 $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$。",
+      "title": "均匀拟阵平行扩张的基权和下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083954-78D8-BaseWeightsForParallelExtensionsOfUniformMatroids",
+  "review_scope": {
+    "boundary_cases": "Rank zero gives only the empty base. The stabilizer of its singleton sum is trivial and both sides are one.",
+    "correspondence": {
+      "conclusion": "The full stabilizer lower bound holds on this subclass.",
+      "correspondence": "For positive rank take the set of weights in each class. Each sum from the required number of distinct classes lifts to a base by choosing an element with the selected weight in each class. Every base arises this way. Each coset has preimage rank equal to the smaller of the uniform rank and the number of classes meeting that coset. This gives Theorem 1.3 term by term.",
+      "definitions": "Independence is injectivity of the class label on the selected set together with the uniform size cap.",
+      "hypotheses": "The rank parameter is between zero and the number of classes inclusive.",
+      "reviewer": "site-review-YRE-br9sDhxt2gf99eTFWLxs7NIe3ebU9zSBnczgijY",
+      "scope": "Each element may have its own weight even when several elements are parallel.",
+      "source_statement": "For a parallel extension $M$ of a uniform matroid, let $S$ be its set of base sums under weights in an abelian group $G$, and let $H$ be the translation stabilizer of $S$. Then $|S|\\ge |H|(1-r(M)+\\sum_{Q\\in G/H}r(w^{-1}(Q)))$."
+    },
+    "dependencies": "The same rank, quotient and cardinal operations as in the main conjecture.",
+    "domains": "Finite matroids with a surjection onto a finite set of classes. Arbitrary abelian value group.",
+    "nonvacuity": "Taking singleton classes includes ordinary uniform matroids.",
+    "preparer": "site-publication-cd2d4410841751289fe83439aca144afefe8d1ac",
+    "reviewer": "site-review-YRE-br9sDhxt2gf99eTFWLxs7NIe3ebU9zSBnczgijY",
+    "source_sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c",
+    "target_digest": "e9466ec881024c446050bc124fc3e1ec641fb42e5f81f578fbe37c305bc66a41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matt DeVos",
+      "Luis Goddyn",
+      "Bojan Mohar"
+    ],
+    "locator": "Open Problem Garden, node 369, Discussion, parallel extensions of uniform matroids",
+    "path": "README.md",
+    "prior_credit": "Matt DeVos, Luis Goddyn and Bojan Mohar prove the restricted sumset bound in Theorem 1.3 and identify this matroid interpretation after Conjecture 1.13.",
+    "revision": "cd2d4410841751289fe83439aca144afefe8d1ac",
+    "sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c"
+  },
+  "source_digest": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c",
+  "sources": {
+    "README.md": {
+      "sha256": "c1e8c139f89cefedf5ed97af00e5e81fe07405d09d9d7a7362ed3e9e8b69494c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Matroid.Rank.ENat\nimport Mathlib.GroupTheory.QuotientGroup.Defs\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped Classical\n\ndef sums369 {n : ℕ} {G : Type} [AddCommGroup G]\n    (M : Matroid (Fin n)) (w : Fin n → G) : Set G :=\n  {s | ∃ B : Finset (Fin n), M.IsBase (B : Set (Fin n)) ∧ ∑ i ∈ B, w i = s}\n\ndef periods369 {G : Type} [AddCommGroup G] (S : Set G) (H : AddSubgroup G) : Prop :=\n  ∀ g, g ∈ H ↔ ∀ x, g + x ∈ S ↔ x ∈ S\n\nnoncomputable def rankSum369 {n : ℕ} {G : Type} (M : Matroid (Fin n)) (v : Fin n → G) : ℕ :=\n  ∑ g ∈ Finset.univ.image v, (M.eRk (v ⁻¹' {g})).toNat\n\ndef parallel369 {n : ℕ} (M : Matroid (Fin n)) : Prop :=\n  ∃ (m k : ℕ) (c : Fin n → Fin m), Function.Surjective c ∧ k ≤ m ∧\n    ∀ X : Set (Fin n), M.Indep X ↔ X.ncard ≤ k ∧ Set.InjOn c X\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (M : Matroid (Fin n)), M.E = Set.univ → parallel369 M →\n    ∀ (G : Type) [AddCommGroup G] (w : Fin n → G) (H : AddSubgroup G),\n      periods369 (sums369 M w) H →\n      Nat.card H * (rankSum369 M ((QuotientAddGroup.mk' H) ∘ w) + 1 - M.eRank.toNat)\n        ≤ (sums369 M w).ncard",
+    "state": "preparing",
+    "target_digest": "e9466ec881024c446050bc124fc3e1ec641fb42e5f81f578fbe37c305bc66a41"
+  },
+  "target_id": "proposition"
+}
